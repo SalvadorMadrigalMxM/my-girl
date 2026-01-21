@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Girl 𖹭</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #ffd6e8, #ff9a9e, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.screen {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 28px 22px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 1.8s ease forwards;
+    position: relative;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(32px, 7vw, 48px);
+    color: #e63946;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+p {
+    font-size: clamp(14px, 4vw, 17px);
+    color: #444;
+    margin-top: 12px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.justify-text {
+    text-align: justify;
+}
+
+button {
+    margin-top: 22px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    font-size: clamp(14px, 4vw, 16px);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255,77,109,0.5);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 25px rgba(255,77,109,0.7);
+}
+
+.hidden { display: none; }
+
+.heart {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 18px;
+    animation: floatUp 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.final {
+    animation: glow 2.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 18px rgba(255, 77, 109, 0.6); }
+    to { box-shadow: 0 0 40px rgba(255, 77, 109, 0.9); }
+}
+
+/* CARTAS */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.card {
+    border-radius: 18px;
+    padding: 14px;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+.card:hover { transform: scale(1.05); }
+
+.card span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #fff;
+    text-align: justify;
+}
+
+/* Colores de cartas */
+.c1 { background: linear-gradient(135deg, #ff4d6d, #ff758f); }
+.c2 { background: linear-gradient(135deg, #ff9f43, #feca57); }
+.c3 { background: linear-gradient(135deg, #54a0ff, #5f27cd); }
+.c4 { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+.c5 { background: linear-gradient(135deg, #ee5253, #ff6b6b); }
+.c6 { background: linear-gradient(135deg, #f368e0, #ff9ff3); }
+.c7 { background: linear-gradient(135deg, #48dbfb, #0abde3); }
+.c8 { background: linear-gradient(135deg, #576574, #8395a7); }
+.c9 { background: linear-gradient(135deg, #5f27cd, #341f97); }
+.c10 { background: linear-gradient(135deg, #ff6b6b, #c44569); }
+
+/* Reproductor */
+.player {
+    margin-top: 18px;
+    background: #f8f8f8;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.player-hint {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #ff4d6d;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(255, 77, 109, 0.2);
+    animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    background: url('FOTO.jpeg') center/cover no-repeat;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+    animation: pulseCover 2s infinite alternate;
+}
+
+@keyframes pulseCover {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}
+
+.coverOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.cover:hover .coverOverlay {
+    opacity: 1;
+}
+
+.cover::after {
+    content: "❤️";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 26px;
+}
+
+.song-info {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.song-info h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.song-info p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 2px;
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    background: #ddd;
+    border-radius: 5px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px;
+}
+
+.controls button {
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 50%;
+    background: #ff4d6d;
+    box-shadow: 0 6px 14px rgba(255,77,109,0.5);
+}
+
+/* Letra karaoke */
+#letra {
+    margin-top: 18px;
+    font-size: 18px;
+    color: #e63946;
+    font-weight: 600;
+    min-height: 60px;
+    transition: opacity 0.5s ease;
+    animation: glowText 2s infinite alternate;
+    text-align: center;
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 5px rgba(255,77,109,0.4); }
+    to { text-shadow: 0 0 15px rgba(255,77,109,0.8); }
+}
+
+/* Galería */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.08) rotate(-1deg);
+}
+
+/* Imagen Snoopy */
+.snoopy-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.snoopy-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    animation: floatSnoopy 3s ease-in-out infinite;
+}
+
+@keyframes floatSnoopy {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Contador */
+.counter {
+    font-size: clamp(14px, 4vw, 16px);
+    color: #ff4d6d;
+    font-weight: 600;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255, 77, 109, 0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Estilos específicos para pantalla 9 */
+#pantalla9 p:nth-of-type(1) {
+    text-align: justify;
+}
+
+#pantalla9 p:nth-of-type(3) {
+    text-align: justify;
+}
+
+#pantalla9 p:nth-of-type(2) {
+    text-align: center;
+    font-weight: 600;
+    color: #e63946;
+    margin: 15px 0;
+}
+
+#pantalla9 .counter {
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLAS -->
+<div class="screen" id="pantalla1">
+    <h1>──.✦ My Girl ✦.──</h1>
+    
+    <p>Este pequeño detalle es una forma muy hermosa de decirte que te amo más de lo que las palabras pueden expresar.</p>
+    <p>Espero que te guste mi niña hermosa, lo hice con todo mi amor y cariño &lt;3</p>
+    <!-- IMAGEN DE SNOOPY AÑADIDA -->
+    <div class="snoopy-container">
+        <img src="Snoopy.png" alt="Snoopy" class="snoopy-img">
+    </div>
+    <button onclick="siguiente()">Continuar</button>
+    
+</div>
+
+<div class="screen hidden" id="pantalla2">
+    <h1>Mi lugar favorito ✨</h1>
+    <p>Desde que llegaste a mi vida, todo es más bonito.</p>
+    <p>Eres mi persona favorita y a la única que quiero tener en mi vida. Todo el tiempo estoy pensando en ti, recuerdo los lindos momentos que hemos pasado juntos y en esos lindos ojitos todos preciosos que tienes en los cuales veo reflejado todo un universo entero.</p>
+    <button onclick="siguiente()">Siguiente</button>
+    
+</div>
+
+<div class="screen hidden" id="pantalla3">
+    <h1>Lo que siento por ti 🤍</h1>
+    <p>Te amo no solo por lo que eres, sino por lo que soy cuando estoy contigo.</p>
+    <p>Te amo por tu sonrisa, por tu forma de mirar, por tu voz, por tus abrazos y por la paz que me das sin decir una sola palabra.</p>
+    <p>Te amo en los días felices y también en los difíciles, porque contigo todo vale la pena.</p>
+    <button onclick="siguiente()">Siguiente</button>
+</div>
+
+<div class="screen hidden" id="pantalla4">
+    <h1>Promesa 💍</h1>
+    <p>Te prometo un amor sincero, leal y constante.</p>
+    <p>Prometo cuidarte, escucharte, apoyarte y elegirte cada día, incluso cuando sientas que el mundo se te viene abajo.</p>
+    <p>Prometo ser tu hogar, tu refugio, tu paz y tu compañero de vida.</p>
+    <p>Prometo ser mejor únicamente por ti mi niña hermosa.</p>
+    <button onclick="siguiente()">Una más</button>
+</div>
+
+<div class="screen hidden" id="pantalla5">
+    <h1>Si supieras… 🌹</h1>
+    <p>Si supieras cuántas veces sonrío al pensar en ti… cuántas veces tu nombre cruza mi mente sin avisar…</p>
+    <p>Si supieras que incluso en silencio, mi corazón siempre te está diciendo: "te amo".</p>
+    <p>Si supieras que mi mayor deseo es compartir contigo cada amanecer y cada anochecer.</p>
+    <p>Si supieras que si se pudiera quitarte todos los dolores de tu corazoncito y pasármelos a mi, lo haría una y mil veces más.</p>
+    <button onclick="siguiente()">Siguiente</button>
+</div>
+
+<div class="screen hidden" id="pantalla6">
+    <h1>Eres todo para mí 💞</h1>
+    <p>Eres mi alegría en los días grises, mi calma en los días difíciles y mi sonrisa en los días felices.</p>
+    <p>Eres mi casualidad favorita, mi persona especial, mi historia más bonita.</p>
+    <p>Contigo, el amor no es solo una palabra… es una realidad que vivo todos los días.</p>
+    <button onclick="siguiente()">Ya casi</button>
+</div>
+
+<div class="screen hidden" id="pantalla7">
+    <h1>Sabías que… 🐧💖</h1>
+    <p>¿Sabías que los pingüinos eligen a una pareja para toda la vida?</p>
+    <p class="center-text" style="font-weight:600; color:#e63946;">Tú eres mi pingüino 🐧❤️</p>
+    <p>Aún tengo mucho que aprender sobre el amor, pero quiero aprenderlo contigo.</p>
+    <p>Aún quedan muchas cosas por vivir, y quiero vivirlas contigo.</p>
+    <p>Aún no alcanzo mi mejor versión, pero quiero que seas tú quien la disfrute.</p>
+    <p>Aún tengo defectos por corregir, pero quiero corregirlos por nosotros.</p>
+    <button onclick="siguiente()">Una sorpresa más</button>
+</div>
+
+<div class="screen hidden" id="pantalla8">
+    <h1>Cartas para ti 💌</h1>
+    <p class="center-text">Léelas cuando te sientas así…</p>
+
+    <div class="cards-grid">
+        <div class="card c1" onclick="mostrarMensaje(this)">CUANDO TE SIENTAS TRISTE
+            <span class="hidden">Quiero que recuerdes que no estás sola, que siempre estaré aquí para abrazarte, escucharte y cuidarte.</span>
+        </div>
+        <div class="card c2" onclick="mostrarMensaje(this)">CUANDO TE SIENTAS FELIZ
+            <span class="hidden">Tu felicidad es mi felicidad. Verte sonreír es una de las cosas que más amo en esta vida.</span>
+        </div>
+        <div class="card c3" onclick="mostrarMensaje(this)">CUENADO TE SIENTAS CANSADA
+            <span class="hidden">Descansa en mí amor. Yo te cuido, te abrazo y te doy fuerzas cuando las tuyas se acaban. Desearía estar ahí contigo en este preciso momento.</span>
+        </div>
+        <div class="card c4" onclick="mostrarMensaje(this)">CUANDO DUDES DE TI
+            <span class="hidden">Eres más fuerte, hermosa y valiosa de lo que imaginas. Yo creo en ti con todo mi corazón.</span>
+        </div>
+        <div class="card c5" onclick="mostrarMensaje(this)">CUANDO ME EXTRAÑES
+            <span class="hidden">Aunque no esté contigo en ese momento, mi corazón siempre está contigo, sin excepción.</span>
+        </div>
+        <div class="card c6" onclick="mostrarMensaje(this)">CUANDO TE SIENTAS INSEGURA
+            <span class="hidden">No necesitas ser perfecta, porque para mí ya lo eres tal como eres.</span>
+        </div>
+        <div class="card c7" onclick="mostrarMensaje(this)">CUENADO TE SIENTAS SOLA
+            <span class="hidden">Nunca estás sola mi amorcito. Yo estoy contigo, en pensamiento, en alma y en corazón.</span>
+        </div>
+        <div class="card c8" onclick="mostrarMensaje(this)">CUANDO NECESITES UN ABRAZO
+            <span class="hidden">Imagina mis brazos rodeándote fuerte, protegiéndote y diciéndote cuánto te amo.</span>
+        </div>
+        <div class="card c9" onclick="mostrarMensaje(this)">CUANDO NECESITES RECORDAR QUE TE AMO
+            <span class="hidden">Te amo más de lo que las palabras pueden expresar y más de lo que el tiempo puede medir.</span>
+        </div>
+        <div class="card c10" onclick="mostrarMensaje(this)">CUANDO PIENSES EN EL FUTURO
+            <span class="hidden">Sueño con una vida contigo, llena de amor, risas, complicidad y momentos eternos.</span>
+        </div>
+    </div>
+
+    <button onclick="siguiente()">Última sorpresa</button>
+</div>
+
+<div class="screen hidden" id="pantalla9">
+    <h1>Nuestro amor 💗</h1>
+    <p class="justify-text">Desde el día que comenzamos nuestra historia:</p>
+    <p class="center-text" style="font-weight:600; color:#e63946;">05 de diciembre de 2025</p>
+    <div class="counter center-text" id="contador">Cargando…</div>
+    <p class="justify-text">No importa cuántos días pasen, quiero seguir sumando momentos contigo.</p>
+    <button onclick="siguiente()">Final</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen hidden final" id="pantalla10">
+    <h1>Te amo, mi niña hermosa</h1>
+    <p class="justify-text">Gracias por existir, por ser tú y por hacer de mi mundo un lugar más bonito.</p>
+    <p class="justify-text">Mi corazón es tuyo hoy, mañana y todos los días que nos regale la vida.</p>
+    <p class="justify-text" style="margin-top:15px; font-weight: 500;">— Con todo mi amor, para siempre 💌</p>
+
+    <!-- Reproductor -->
+    <div class="player">
+        <div class="player-hint">Reproduce la canción y observa ✨</div>
+        <div class="cover" id="cover">
+            <input type="file" id="coverInput" accept="image/*" hidden>
+            <label for="coverInput" class="coverOverlay"></label>
+        </div>
+        <div class="song-info">
+            <h3>Oye mi amor - Maná</h3>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="retroceder()">◀</button>
+            <button id="playBtn" onclick="toggleMusic()">❚❚</button>
+            <button onclick="adelantar()">▶</button>
+        </div>
+    </div>
+
+    <!-- LETRA -->
+    <div id="letra"></div>
+
+    <!-- Galería -->
+    <h2 style="margin-top:18px; color:#e63946; font-family:'Great Vibes', cursive;">Fotos 📸</h2>
+    <div class="gallery">
+        <img src="FOTO1.jpeg" alt="Foto 1">
+        <img src="FOTO2.jpeg" alt="Foto 2">
+        <img src="FOTO3.jpeg" alt="Foto 3">
+        <img src="FOTO4.jpeg" alt="Foto 4">
+    </div>
+</div>
+
+<audio id="music">
+    <source src="Oye mi amor.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+let pantallaActual = 1;
+const totalPantallas = 10;
+
+function siguiente() {
+    document.getElementById("pantalla" + pantallaActual).classList.add("hidden");
+    pantallaActual++;
+    document.getElementById("pantalla" + pantallaActual).classList.remove("hidden");
+    crearCorazones();
+}
+
+function mostrarMensaje(card) {
+    const span = card.querySelector("span");
+    span.classList.toggle("hidden");
+}
+
+/* CONTADOR */
+const fechaInicio = new Date("2025-12-05T00:00:00");
+const contador = document.getElementById("contador");
+
+setInterval(() => {
+    const ahora = new Date();
+    const diferencia = ahora - fechaInicio;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
+    contador.textContent = `${dias} días, ${horas} horas, ${minutos} minutos, ${segundos} segundos juntos`;
+}, 1000);
+
+/* CORAZONES */
+function crearCorazones() {
+    for (let i = 0; i < 6; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (12 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+}
+
+/* REPRODUCTOR + LETRA */
+const music = document.getElementById("music");
+const playBtn = document.getElementById("playBtn");
+const progressBar = document.getElementById("progressBar");
+const letraDiv = document.getElementById("letra");
+
+const letraSincronizada = [
+    { t: 0, text: "" },
+    { t: 4, text: "No sabes cómo te deseo" },
+    { t: 10, text: "No sabes cómo te he soñado" },
+    { t: 16, text: "Si tú supieras que me muero" },
+    { t: 22, text: "Por tu amor y por tus labios" },
+    { t: 28, text: "Si tú supieras que soy sincero" },
+    { t: 34, text: "Que yo soy derecho y no te fallo" },
+    { t: 39.6, text: "Si tú supieras lo que te quiero" },
+    { t: 45, text: "Podría darte todo, hasta mis ojos..." },
+    { t: 49, text: "" }
+];
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        playBtn.textContent = "❚❚";
+    } else {
+        music.pause();
+        playBtn.textContent = "❚❚";
+    }
+}
+
+function retroceder() {
+    music.currentTime = Math.max(0, music.currentTime - 10);
+}
+
+function adelantar() {
+    music.currentTime = Math.min(music.duration, music.currentTime + 10);
+}
+
+music.addEventListener("timeupdate", () => {
+    const porcentaje = (music.currentTime / music.duration) * 100;
+    progressBar.style.width = porcentaje + "%";
+
+    for (let i = letraSincronizada.length - 1; i >= 0; i--) {
+        if (music.currentTime >= letraSincronizada[i].t) {
+            letraDiv.textContent = letraSincronizada[i].text;
+            break;
+        }
+    }
+
+    if (Math.floor(music.currentTime) % 4 === 0) {
+        crearCorazones();
+    }
+});
+
+/* PORTADA EDITABLE */
+const coverDiv = document.getElementById("cover");
+const coverInput = document.getElementById("coverInput");
+
+coverInput.addEventListener("change", () => {
+    const file = coverInput.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            coverDiv.style.backgroundImage = `url('${e.target.result}')`;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>
